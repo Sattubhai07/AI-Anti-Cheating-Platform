@@ -1,37 +1,67 @@
-# Verity exam integrity platform
+# Verity — Online Exam Integrity Platform
 
-Verity provides secure online exams with continuous monitoring, dual-camera coverage, live teacher oversight, fair technical issue handling, and reviewable evidence.
+Verity supports secure online exams with continuous monitoring, dual-camera coverage, live teacher oversight, fair handling of technical issues, and reviewable evidence.
 
-## Local setup
+## Features
 
-1. Create the database with `mysql -u root -p < database/schema.sql`.
-2. Copy `backend/.env.example` to `backend/.env` and set the database credentials, a long `JWT_SECRET`, and the question-generation provider key if needed.
-3. Copy `frontend/.env.example` to `frontend/.env` if the frontend settings are not already present.
-4. In `backend`, run `npm install` and then `npm run dev`.
-5. In `frontend`, run `npm install` and then `npm run dev`.
-6. Open `http://localhost:3000`.
+- Online exams with continuous monitoring
+- Dual-camera coverage, including a phone camera
+- Live teacher oversight
+- Technical issue handling
+- Reviewable exam evidence
 
-The browser application uses the backend proxy for API calls during local development. Evidence files are served only through authenticated, ownership-checked routes.
+## Local Setup
 
-## Phone camera with ngrok Triangle Sandbox
+### Prerequisites
 
-The QR code on the pre-exam screen can use a public HTTPS frontend origin so a phone on another network can open the mobile camera page.
+- Node.js and npm
+- MySQL
+
+### Steps
+
+1. Initialize a local MySQL database using `database/schema.sql`.
+2. Copy `backend/.env.example` to `backend/.env` and fill in the settings required for your local database and development environment.
+3. If needed, copy `frontend/.env.example` to `frontend/.env` and configure the local frontend settings.
+4. In a terminal, install dependencies and start the backend:
+
+   ```bash
+   cd backend
+   npm install
+   npm run dev
+   ```
+
+5. In a second terminal, install dependencies and start the frontend:
+
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+
+6. Open [http://localhost:3000](http://localhost:3000).
+
+Keep `.env` files and secret values private. Do not commit them to the repository.
+
+The frontend uses the backend for API requests during local development.
+
+## Optional: Phone Camera Testing
+
+To open the phone camera page on a device outside your local network:
 
 1. Start the frontend and backend locally.
-2. In the ngrok Triangle Sandbox, expose the frontend origin and note the HTTPS URL.
-3. Set `REACT_APP_CAMERA_PUBLIC_URL` in `frontend/.env` to that HTTPS URL, for example `https://your-sandbox.ngrok.app`.
-4. Set `REACT_APP_API_URL` and `REACT_APP_SOCKET_URL` to the public API/socket origin when the sandbox routes those services separately. If the frontend tunnel proxies `/api` and Socket.IO to the backend, keep `REACT_APP_API_URL=/api` and leave `REACT_APP_SOCKET_URL` empty.
-5. Add the public frontend origin to the comma-separated `CLIENT_ORIGIN` value in `backend/.env`.
-6. Restart the frontend after changing environment variables, then generate a fresh QR code from the exam screen.
+2. Use a trusted development tunnel to provide a public HTTPS address for the app.
+3. Configure the app’s local settings with the public address and allow the frontend origin in the backend settings.
+4. Make sure the tunnel supports the API and real-time connections the app needs.
+5. Restart the frontend after changing its settings, then generate a new QR code from the exam screen.
 
-Camera access requires HTTPS on the phone. The public URL is only used to build the QR destination; exam answers, violation logging, biometric events, and camera socket events continue through the existing application flow.
+Phone camera access requires HTTPS and permission from the device’s browser. Use test accounts and non-production data when exposing a development instance.
 
-## Project layout
+## Project Layout
 
-- `frontend/` browser application, public landing page, exam experience, teacher workspace, live monitoring, and reports.
-- `backend/` authentication, exam APIs, reports, evidence handling, and real-time events.
-- `database/` database schema and indexes.
+- `frontend/` — Browser app, exam experience, teacher workspace, monitoring, and reports.
+- `backend/` — Authentication, exam APIs, reports, evidence handling, and real-time events.
+- `database/` — Database schema and indexes.
 
-## Account roles
+## Account Roles
 
-New accounts can be created as either a student or a teacher. Administrator access is reserved for accounts provisioned outside the public registration flow.
+Public registration is available for student and teacher accounts. Administrative access is restricted.
