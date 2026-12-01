@@ -1,0 +1,81 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+
+:root {
+  /* Warm Architectural Palette (Shared Across All Verity Views) */
+  --primary: #252A2D;
+  --primary-glow: rgba(199, 167, 126, 0.28);
+  --secondary: #7896A8;
+  --secondary-glow: rgba(120, 150, 168, 0.24);
+
+  --bg-ivory: #F7F5EF;
+  --bg-cream: #FAF8F4;
+  --bg-surface: #FFFFFF;
+  --bg-sand: #EFECE4;
+  --border-stone: #E8E7E1;
+  --ink-primary: #252A2D;
+  --ink-muted: #5C6266;
+  --ink-subtle: #7E858A;
+
+  --oak: #C7A77E;
+  --oak-dark: #A8875E;
+  --oak-soft: rgba(199, 167, 126, 0.16);
+  --slate-accent: #7896A8;
+  --slate-dark: #5A7D94;
+  --slate-soft: rgba(120, 150, 168, 0.14);
+  --sage: #9EADA0;
+  --sage-dark: #4F705B;
+  --sage-soft: rgba(158, 173, 160, 0.18);
+  --terracotta: #B85038;
+  --ochre: #C27A2C;
+
+  --font-display: "Space Grotesk", -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+}
+
+/* Warm Editorial Text Selection */
+::selection {
+  background: rgba(199, 167, 126, 0.3);
+  color: #252A2D;
+}
+
+/* Refined Light Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F7F5EF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(37, 42, 45, 0.16);
+  border-radius: 999px;
+  border: 2px solid #F7F5EF;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 135, 94, 0.55);
+}
+
+/* Shared Warm Paper Card Utility */
+.verity-surface {
+  background: #FFFFFF;
+  border: 1px solid #E8E7E1;
+  box-shadow:
+    0 1px 2px rgba(37, 42, 45, 0.04),
+    0 14px 36px -14px rgba(37, 42, 45, 0.08);
+}
+
+.verity-inset {
+  background: #FAF8F4;
+  border: 1px solid #E8E7E1;
+}

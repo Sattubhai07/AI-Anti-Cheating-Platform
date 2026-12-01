@@ -1,0 +1,371 @@
+.sidebar {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 16px;
+
+  position: sticky;
+
+  top: 18px;
+}
+
+.healthCard {
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 24px;
+
+  border-radius: 24px;
+
+  background: linear-gradient(135deg, #10b981, #14b8a6, #6366f1);
+
+  color: white;
+
+  box-shadow: 0 18px 45px rgba(16, 185, 129, 0.22);
+}
+
+.healthCard::before {
+  content: "";
+
+  position: absolute;
+
+  width: 180px;
+
+  height: 180px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  top: -70px;
+
+  right: -70px;
+}
+
+.healthTop {
+  display: flex;
+
+  align-items: center;
+
+  gap: 16px;
+
+  margin-bottom: 18px;
+
+  position: relative;
+
+  z-index: 2;
+}
+
+.healthIcon {
+  width: 54px;
+
+  height: 54px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.18);
+
+  backdrop-filter: blur(8px);
+}
+
+.healthTag {
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.08em;
+
+  opacity: 0.9;
+}
+
+.healthTop h3 {
+  margin-top: 4px;
+
+  font-size: 22px;
+
+  font-weight: 800;
+}
+
+.healthStatus {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  font-weight: 600;
+
+  position: relative;
+
+  z-index: 2;
+}
+
+.dot {
+  width: 10px;
+
+  height: 10px;
+
+  border-radius: 50%;
+
+  background: #fff;
+
+  animation: pulse 1.8s infinite;
+}
+
+.card {
+  padding: 22px;
+
+  border-radius: 22px;
+
+  background: white;
+
+  border: 1px solid #e5e7eb;
+
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+
+  transition: 0.35s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+
+  box-shadow: 0 22px 45px rgba(15, 23, 42, 0.1);
+}
+
+.title {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  font-size: 15px;
+
+  font-weight: 800;
+
+  width: fit-content;
+
+  color: #111827;
+}
+
+.progress {
+  height: 12px;
+
+  background: #e5e7eb;
+
+  border-radius: 999px;
+
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+
+  border-radius: 999px;
+
+  background: linear-gradient(90deg, #10b981, #14b8a6, #6366f1);
+
+  transition: 1s;
+}
+
+.percent {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: 0;
+
+  font-size: 28px;
+
+  font-weight: 800;
+
+  color: #111827;
+  
+  gap:40%;
+}
+
+.stats {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 14px;
+}
+
+.stats div {
+  padding: 18px;
+
+  border-radius: 18px;
+
+  background: #f8fafc;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 10px;
+
+  transition: 0.3s;
+}
+
+.stats div svg {
+  color: #4f46e5;
+}
+
+.stats div:hover {
+  background: #eef2ff;
+
+  transform: translateY(-4px);
+}
+
+.stats strong {
+  display: block;
+
+  font-size: 22px;
+
+  font-weight: 800;
+
+  margin-bottom: 6px;
+
+  color: #111827;
+}
+
+.stats span {
+  font-size: 12px;
+
+  font-weight: 600;
+
+  color: #64748b;
+}
+
+.list {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 14px;
+
+  padding: 0;
+
+  margin: 0;
+
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 10px 0;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.list li:last-child {
+  border-bottom: none;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.6);
+
+    opacity: 0.4;
+  }
+}
+
+.summaryInfo {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 14px;
+
+  margin-top: 20px;
+
+  padding-top: 18px;
+
+  border-top: 1px solid #e5e7eb;
+}
+
+.summaryItem {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+}
+
+.summaryItem svg {
+  color: #4f46e5;
+}
+
+.summaryItem small {
+  display: block;
+
+  font-size: 11px;
+
+  color: #64748b;
+
+  font-weight: 600;
+}
+
+.summaryItem strong {
+  font-size: 14px;
+
+  font-weight: 700;
+
+  color: #111827;
+}
+
+.progressChecklist {
+  margin-top: 24px;
+
+  padding-top: 18px;
+
+  border-top: 1px solid #e5e7eb;
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 14px;
+}
+
+.checkItem {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  color: #374151;
+}

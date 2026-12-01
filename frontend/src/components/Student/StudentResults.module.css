@@ -1,0 +1,1043 @@
+/* =========================================================
+   AI PROCTOR — STUDENT RESULTS (Premium Redesign)
+   Zero CSS variables — all values hardcoded to prevent
+   global scope pollution.
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ==================== PAGE ==================== */
+.page {
+  position: relative;
+  min-height: 100vh;
+  background: #060608;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  color: #f0eee9;
+  padding: 64px 28px 96px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==================== AMBIENT BACKGROUND ==================== */
+.ambientBg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px);
+  opacity: 0.5;
+}
+
+.blob1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(
+    circle,
+    rgba(212, 168, 67, 0.13),
+    transparent 72%
+  );
+  top: -18%;
+  right: -10%;
+  animation: blobFloat 24s ease-in-out infinite;
+}
+
+.blob2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(
+    circle,
+    rgba(45, 212, 168, 0.07),
+    transparent 72%
+  );
+  bottom: -12%;
+  left: -10%;
+  animation: blobFloat 28s ease-in-out infinite reverse;
+}
+
+.blob3 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(
+    circle,
+    rgba(232, 93, 117, 0.05),
+    transparent 70%
+  );
+  top: 40%;
+  left: 30%;
+  animation: blobFloat 32s ease-in-out infinite;
+  animation-delay: -8s;
+}
+
+.noiseOverlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px;
+  pointer-events: none;
+}
+
+/* ==================== CONTAINER ==================== */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ==================== LOADING ==================== */
+.loadingScreen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  color: #5c5f6d;
+}
+
+.loadingRing {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #d4a843;
+  position: relative;
+}
+
+.loadingRing::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  border-top-color: #d4a843;
+  border-right-color: rgba(212, 168, 67, 0.25);
+  animation: spin 1.2s linear infinite;
+}
+
+.loadingRing::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 168, 67, 0.08);
+}
+
+.loadingScreen p {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: #9a9ead;
+  text-transform: uppercase;
+}
+
+.loadingScreen p::after {
+  content: "…";
+  animation: blinkDots 1.4s infinite;
+}
+
+/* ==================== HEADER ==================== */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 44px;
+  flex-wrap: wrap;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.headerIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #18181f, #0f0f14);
+  border: 1px solid rgba(212, 168, 67, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #d4a843;
+  box-shadow:
+    0 0 0 1px rgba(212, 168, 67, 0.05) inset,
+    0 8px 28px rgba(212, 168, 67, 0.08);
+  position: relative;
+}
+
+.headerIcon::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 18px;
+  border: 1px solid rgba(212, 168, 67, 0.08);
+}
+
+.headerTitle {
+  font-family: "Fraunces", "Iowan Old Style", Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #f0eee9;
+  line-height: 1.2;
+}
+
+.headerSubtitle {
+  font-size: 12px;
+  color: #5c5f6d;
+  font-weight: 500;
+  margin-top: 3px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.04em;
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(45, 212, 168, 0.06);
+  border: 1px solid rgba(45, 212, 168, 0.18);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #2dd4a8;
+  backdrop-filter: blur(8px);
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2dd4a8;
+  box-shadow: 0 0 0 3px rgba(45, 212, 168, 0.15);
+  animation: pulseDot 2.5s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+/* ==================== HERO ==================== */
+.hero {
+  background: linear-gradient(
+    170deg,
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(255, 255, 255, 0.01) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  padding: 40px 44px;
+  margin-bottom: 44px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.03) inset,
+    0 32px 64px -24px rgba(0, 0, 0, 0.7);
+}
+
+.heroGlow {
+  position: absolute;
+  top: -50%;
+  left: -20%;
+  width: 70%;
+  height: 200%;
+  background: radial-gradient(
+    ellipse,
+    rgba(212, 168, 67, 0.04),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.heroMain {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* Gauge */
+.gaugeFrame {
+  width: 164px;
+  height: 164px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 180deg,
+    #d4a843,
+    rgba(212, 168, 67, 0.12) 25%,
+    rgba(212, 168, 67, 0.12) 75%,
+    #d4a843 100%
+  );
+  padding: 2px;
+  position: relative;
+}
+
+.gaugeFrame::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px dashed rgba(212, 168, 67, 0.22);
+}
+
+.gaugeFrame::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 168, 67, 0.06);
+}
+
+.gaugeFrameInner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #18181f, #0f0f14 75%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.gaugeWrap {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  flex-shrink: 0;
+}
+
+.gaugeSvg {
+  transform: rotate(-90deg);
+}
+
+.gaugeContent {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.gaugeValue {
+  font-family: "Fraunces", "Iowan Old Style", Georgia, serif;
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.gaugeLabel {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #5c5f6d;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  margin-top: 6px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.heroInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.heroOverline {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #d4a843;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.heroScoreTitle {
+  font-family: "Fraunces", "Iowan Old Style", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #f0eee9;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.heroDesc {
+  font-size: 13px;
+  color: #9a9ead;
+  font-weight: 400;
+  line-height: 1.6;
+  max-width: 280px;
+  margin-top: 2px;
+}
+
+/* Hero Stat Pills Row */
+.heroStatRow {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.statPill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: default;
+}
+
+.statPill:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+.statPillIcon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid;
+}
+
+.statPillBody {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.statPillValue {
+  font-family: "Fraunces", "Iowan Old Style", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.statPillLabel {
+  font-size: 9.5px;
+  font-weight: 500;
+  color: #5c5f6d;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* ==================== LIST HEADER ==================== */
+.listHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding: 0 4px;
+}
+
+.listHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #9a9ead;
+}
+
+.listHeaderTitle {
+  font-family: "Fraunces", "Iowan Old Style", Georgia, serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #9a9ead;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.listHeaderCount {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #5c5f6d;
+  padding: 5px 12px;
+  background: #0f0f14;
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  border-radius: 999px;
+}
+
+/* ==================== RESULTS LIST ==================== */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(255, 255, 255, 0.015) 100%
+  );
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  border-left-width: 2px;
+  padding: 18px 22px;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.02) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.row:hover::before {
+  opacity: 1;
+}
+
+.row:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.045) 0%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 16px 40px -12px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+}
+
+/* Left: Icon + Info */
+.rowLeft {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.rowIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid;
+  transition: all 0.3s ease;
+}
+
+.row:hover .rowIcon {
+  transform: scale(1.05);
+}
+
+.rowInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.rowTitleLine {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rowTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f0eee9;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+
+.rowCode {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px;
+  color: #5c5f6d;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.rowMeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rowStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3.5px 10px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.rowStatusPassed {
+  background: rgba(45, 212, 168, 0.08);
+  color: #2dd4a8;
+  border: 1px solid rgba(45, 212, 168, 0.2);
+}
+
+.rowStatusFlagged {
+  background: rgba(232, 93, 117, 0.08);
+  color: #e85d75;
+  border: 1px solid rgba(232, 93, 117, 0.2);
+}
+
+.rowDot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #5c5f6d;
+  flex-shrink: 0;
+  opacity: 0.5;
+}
+
+.rowDate {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #5c5f6d;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Center: Score + Bar */
+.rowCenter {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 170px;
+  width: 200px;
+}
+
+.rowScoreWrap {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  font-family: "Fraunces", "Iowan Old Style", Georgia, serif;
+}
+
+.rowScore {
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.rowScoreTotal {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #5c5f6d;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.rowBarWrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rowBar {
+  flex: 1;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.rowBarFill {
+  height: 100%;
+  border-radius: 999px;
+  position: relative;
+}
+
+.rowBarFill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+  animation: shimmer 3s infinite;
+}
+
+.rowPct {
+  font-size: 11px;
+  font-weight: 600;
+  color: #5c5f6d;
+  min-width: 34px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Right: Details */
+.rowRight {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+
+.rowDetail {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #5c5f6d;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.rowDetailWarn {
+  color: #e85d75;
+  font-weight: 600;
+}
+
+.rowArrowWrap {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(212, 168, 67, 0.08);
+  border: 1px solid rgba(212, 168, 67, 0.15);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.row:hover .rowArrowWrap {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.rowArrow {
+  color: #d4a843;
+  width: 14px;
+  height: 14px;
+}
+
+/* ==================== EMPTY STATE ==================== */
+.empty {
+  text-align: center;
+  padding: 80px 40px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(255, 255, 255, 0.01) 100%
+  );
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  max-width: 440px;
+  margin: 0 auto;
+  position: relative;
+  backdrop-filter: blur(12px);
+}
+
+.emptyIcon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #0f0f14;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #d4a843;
+  margin-bottom: 24px;
+  border: 1px solid rgba(212, 168, 67, 0.18);
+  box-shadow: 0 8px 32px rgba(212, 168, 67, 0.1);
+}
+
+.empty h3 {
+  font-family: "Fraunces", "Iowan Old Style", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #f0eee9;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+
+.empty p {
+  font-size: 13px;
+  color: #5c5f6d;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* ==================== KEYFRAMES ==================== */
+@keyframes blobFloat {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -30px) scale(1.06);
+  }
+  66% {
+    transform: translate(-20px, 18px) scale(0.94);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes blinkDots {
+  0%,
+  20% {
+    content: "";
+  }
+  40% {
+    content: ".";
+  }
+  60% {
+    content: "..";
+  }
+  80%,
+  100% {
+    content: "...";
+  }
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px rgba(45, 212, 168, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(45, 212, 168, 0.08);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+  .page {
+    padding: 36px 18px 64px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 28px 22px;
+  }
+
+  .heroMain {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    width: 100%;
+  }
+
+  .gaugeFrame {
+    width: 148px;
+    height: 148px;
+  }
+
+  .gaugeWrap {
+    width: 120px;
+    height: 120px;
+  }
+
+  .gaugeValue {
+    font-size: 1.7rem;
+  }
+
+  .heroStatRow {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .statPill {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+  }
+
+  .rowCenter {
+    width: 100%;
+    min-width: auto;
+  }
+
+  .rowRight {
+    width: 100%;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255, 255, 255, 0.055);
+    padding-top: 12px;
+    margin-top: 2px;
+  }
+
+  .rowArrowWrap {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .headerTitle {
+    font-size: 1.35rem;
+  }
+
+  .hero {
+    padding: 24px 18px;
+  }
+
+  .gaugeFrame {
+    width: 132px;
+    height: 132px;
+  }
+
+  .gaugeWrap {
+    width: 106px;
+    height: 106px;
+  }
+
+  .gaugeValue {
+    font-size: 1.5rem;
+  }
+
+  .heroScoreTitle {
+    font-size: 1.2rem;
+  }
+
+  .statPill {
+    padding: 6px 10px;
+    gap: 8px;
+  }
+
+  .statPillValue {
+    font-size: 1rem;
+  }
+
+  .row {
+    padding: 14px 14px;
+  }
+
+  .rowTitle {
+    font-size: 13px;
+  }
+
+  .rowScore {
+    font-size: 1.2rem;
+  }
+
+  .listHeaderTitle {
+    font-size: 11.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Results refresh */
+.page { padding: 44px clamp(14px, 3vw, 42px) 78px; background: #f3f5f0; }.container { max-width: 1120px; }.hero { padding: 30px; border-radius: 16px; color: #f5f8fb; background: #0b1018; box-shadow: 0 23px 54px rgba(11,16,24,.15); }.headerTitle, .heroTitle { color: #f5f8fb; font: 600 clamp(2rem, 4vw, 3.7rem) "Space Grotesk", sans-serif; letter-spacing: -.07em; }.heroSubtitle, .headerSubtitle { color: #96a4b8; font-size: 11px; }.gaugeFrame { border-color: #b2ffdc; }.gaugeValue { color: #b2ffdc; font-family: "Space Grotesk", sans-serif; }.statPill, .row { border-color: #dfe3dc; border-radius: 10px; background: #fff; box-shadow: 0 10px 24px rgba(20,28,31,.04); }.statPillValue { color: #131a24; font-family: "Space Grotesk", sans-serif; }.listHeader, .resultsList { border-color: #dfe3dc; background: #fff; }.listHeaderTitle { color: #687482; font: 800 9px "JetBrains Mono", monospace; text-transform: uppercase; }.rowTitle { color: #151d27; font: 600 15px "Space Grotesk", sans-serif; }.rowScore { font-family: "Space Grotesk", sans-serif; }.rowArrowWrap { color: #6d5ee8; }

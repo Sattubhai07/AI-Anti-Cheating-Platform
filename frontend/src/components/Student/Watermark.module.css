@@ -1,0 +1,13 @@
+.layer { position:fixed; inset:0; pointer-events:none; z-index:500; overflow:hidden; }
+.text {
+  position:absolute;
+  color:rgba(26,26,46,0.055);
+  font-size:13px;
+  font-weight:700;
+  white-space:nowrap;
+  user-select:none;
+  transform:rotate(-22deg);
+  letter-spacing:1px;
+  font-family:monospace;
+  transition:top 10s ease, left 10s ease;
+}

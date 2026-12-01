@@ -1,0 +1,663 @@
+/* ========================================================= AI PROCTOR — 70% LIGHT / 30% DARK BALANCED HYBRID (V7.0) NO BACKGROUND GRID PATTERNS • ACETERNITY BEAM • ZERO COLLISION ========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap");
+:root {
+  --primary: #4f46e5;
+  --accent-mint: #059669;
+  --accent-cyan: #06b6d4;
+  --bg-page: #f8fafc;
+  --text-dark: #0f172a;
+  --text-muted: #475569;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+} /* ==================== ROOT 70% LIGHT PORCELAIN CANVAS (NO GRIDLINES) ==================== */
+.page {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(24px, 4vw, 56px);
+  background-color: #f8fafc; /* Pure Smooth Atmospheric Glow — Zero Grid Lines */
+  background-image:
+    radial-gradient(
+      circle at 12% 16%,
+      rgba(79, 70, 229, 0.07) 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 88% 84%,
+      rgba(5, 150, 105, 0.06) 0%,
+      transparent 45%
+    );
+  overflow-x: hidden;
+  color: var(--text-dark);
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+} /* Fluid Atmospheric Lights */
+.ambientAuroraGlow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+}
+.orb1 {
+  width: 650px;
+  height: 650px;
+  background: radial-gradient(circle, rgba(79, 70, 229, 0.12), transparent 70%);
+  top: -15%;
+  left: -10%;
+}
+.orb2 {
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, rgba(5, 150, 105, 0.1), transparent 70%);
+  bottom: -15%;
+  right: -5%;
+} /* ==================== CONTAINER & TWO-COLUMN RIGID GRID ==================== */
+.container {
+  position: relative;
+  z-index: 2;
+  width: min(1320px, 100%);
+  margin: 0 auto;
+}
+.authGrid {
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: clamp(40px, 5vw, 84px);
+  align-items: center;
+  min-height: calc(100vh - 80px);
+} /* ==================== LEFT 70% LIGHT HERO ==================== */
+.heroSection {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.heroContent {
+  max-width: 620px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  font:
+    800 10.5px "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.pulseGreenDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #059669;
+  box-shadow: 0 0 8px #059669;
+}
+.heroHeading {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2.5rem, 4.6vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: #0f172a;
+  margin: 0 0 16px;
+}
+.gradientText {
+  background: linear-gradient(135deg, #059669 0%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.heroDescription {
+  font-size: 15px;
+  line-height: 1.68;
+  color: #475569;
+  max-width: 520px;
+  margin: 0 0 28px;
+} /* ==================== THREE.JS STAGE (DEDICATED ZERO-COLLISION DOCK) ==================== */
+.threeStageRow {
+  display: grid;
+  grid-template-columns: 1fr 180px;
+  gap: 16px;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 22px 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.03);
+}
+.threeMetaTop {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #059669;
+  font:
+    800 10px "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.threeMeta h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 6px;
+}
+.threeMeta p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #64748b;
+  margin: 0 0 12px;
+}
+.tensorTelemetryBadges {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tensorTelemetryBadges span {
+  font:
+    800 9.5px "JetBrains Mono",
+    monospace;
+  color: #047857;
+  background: #ecfdf5;
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1px solid #a7f3d0;
+}
+.threeViewportCard {
+  width: 180px;
+  height: 140px;
+  border-radius: 14px;
+  background: radial-gradient(
+    circle at center,
+    rgba(5, 150, 105, 0.06),
+    transparent 70%
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+} /* ==================== 2x2 FEATURE BENTO CARDS ==================== */
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.featureCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+  transition: all 0.25s ease;
+}
+.featureCard:hover {
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+}
+.featureIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.featEmerald {
+  color: #059669;
+  background: #ecfdf5;
+}
+.featAmber {
+  color: #d97706;
+  background: #fffbeb;
+}
+.featRose {
+  color: #e11d48;
+  background: #fff1f2;
+}
+.featViolet {
+  color: #4f46e5;
+  background: #eef2ff;
+}
+.featureText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.featureText strong {
+  font:
+    700 13.5px "Space Grotesk",
+    sans-serif;
+  color: #0f172a;
+}
+.featureText span {
+  font-size: 11px;
+  color: #64748b;
+} /* ==================== 4-STAT STRIP ==================== */
+.statsContainer {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.statCard {
+  padding: 14px 10px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.02);
+}
+.statValue {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.1;
+}
+.statLabel {
+  font:
+    800 9px "JetBrains Mono",
+    monospace;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-top: 4px;
+  letter-spacing: 0.05em;
+} /* ==================== RIGHT 30% OBSIDIAN ENCLAVE CARD ==================== */
+.formSection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px;
+}
+.formCard {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 26px;
+  box-shadow:
+    0 24px 70px -15px rgba(11, 15, 25, 0.65),
+    0 0 50px rgba(5, 150, 105, 0.12);
+  transform-style: preserve-3d;
+  will-change: transform;
+  overflow: hidden;
+  padding: 2px; /* Border beam runner gap */
+} /* ==================== ACETERNITY BORDER BEAM ==================== */
+.borderBeam {
+  position: absolute;
+  inset: -150%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 280deg,
+    #059669 320deg,
+    #4f46e5 360deg
+  );
+  animation: borderBeamRotate 6s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+@keyframes borderBeamRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.cardContent {
+  position: relative;
+  z-index: 1;
+  background: #0a0e1a;
+  border-radius: 24px;
+  padding: 36px 32px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  backdrop-filter: blur(28px);
+  color: #f8fafc;
+} /* Inner Top Accent Edge */
+.cardContent::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14%;
+  right: 14%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #059669,
+    rgba(255, 255, 255, 0.8),
+    #4f46e5,
+    transparent
+  );
+  pointer-events: none;
+} /* Auth Header */
+.authHeader {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.headerIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #059669 0%, #4f46e5 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  margin-bottom: 14px;
+  box-shadow: 0 10px 28px rgba(5, 150, 105, 0.35);
+}
+.title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+  margin: 0 0 6px;
+}
+.subtitle {
+  font-size: 13px;
+  color: #94a3b8;
+  margin: 0;
+} /* Alerts */
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+.alertError {
+  background: rgba(244, 63, 94, 0.14);
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  color: #fb7185;
+}
+.alertSessionExpired {
+  background: rgba(79, 70, 229, 0.14);
+  border: 1px solid rgba(79, 70, 229, 0.3);
+  color: #c7d2fe;
+} /* Inputs */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.label {
+  font:
+    800 10px "JetBrains Mono",
+    monospace;
+  color: #cbd5e1;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.forgotLink {
+  font-size: 11px;
+  font-weight: 600;
+  color: #a5b4fc;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.forgotLink:hover {
+  color: #34d399;
+}
+.inputWrapper {
+  position: relative;
+}
+.inputIcon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64748b;
+  transition: color 0.2s;
+  pointer-events: none;
+}
+.inputIconActive {
+  color: #34d399;
+}
+.input {
+  width: 100%;
+  height: 48px;
+  padding: 0 42px 0 44px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: "Inter", sans-serif;
+  transition: all 0.2s ease;
+}
+.input::placeholder {
+  color: #64748b;
+}
+.input:focus {
+  outline: none;
+  border-color: #34d399;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.25);
+}
+.inputBorder {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #34d399, #818cf8);
+  transition: width 0.3s ease;
+  transform: translateX(-50%);
+  border-radius: 0 0 12px 12px;
+}
+.inputBorderActive {
+  width: calc(100% - 6px);
+}
+.toggleBtn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #8290a7;
+  cursor: pointer;
+  padding: 4px;
+}
+.toggleBtn:hover {
+  color: #ffffff;
+} /* Submit Button */
+.btnSubmit {
+  position: relative;
+  width: 100%;
+  height: 48px;
+  margin-top: 6px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #059669 0%, #4f46e5 100%);
+  color: #ffffff;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(5, 150, 105, 0.3);
+  transition: all 0.22s ease;
+}
+.btnSubmit:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 12px 32px rgba(79, 70, 229, 0.35);
+}
+.btnSubmit:active {
+  transform: translateY(0) scale(0.98);
+}
+.btnText {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btnSubmit:hover .btnArrow {
+  transform: translateX(4px);
+}
+.spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+} /* Create Account Secondary Button */
+.createAccount {
+  width: 100%;
+  height: 46px;
+  margin-top: 4px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #f1f5f9;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.createAccount:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(5, 150, 105, 0.35);
+  transform: translateY(-1px);
+} /* Divider & Footer */
+.divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 18px 0;
+}
+.divider::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.divider span {
+  position: relative;
+  z-index: 2;
+  padding: 0 12px;
+  background: #0a0e1a;
+  color: #64748b;
+  font:
+    800 10px "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.1em;
+}
+.securityBadges {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+.badgeItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font:
+    600 11px "Inter",
+    sans-serif;
+  color: #94a3b8;
+}
+.badgeItem svg {
+  color: #34d399;
+}
+.footer {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #94a3b8;
+}
+.footerLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  color: #818cf8;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.footerLink:hover {
+  color: #34d399;
+} /* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+  .authGrid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    padding: 30px 0;
+  }
+  .threeStageRow {
+    grid-template-columns: 1fr;
+  }
+  .threeViewportCard {
+    width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  .page {
+    padding: 16px 12px;
+  }
+  .cardContent {
+    padding: 28px 20px;
+  }
+  .featureGrid {
+    grid-template-columns: 1fr;
+  }
+  .statsContainer {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

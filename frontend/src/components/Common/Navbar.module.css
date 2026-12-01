@@ -1,0 +1,555 @@
+/* ========================================================= AI PROCTOR / VERITY — OBSIDIAN FLOATING RAIL NAVBAR (V5.7) Clean, dark floating capsule rail, minimalist typography, and sleek rounded pill "Get started" CTA button. ========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap");
+:root {
+  --obsidian-bg: rgba(14, 17, 23, 0.94);
+  --obsidian-border: rgba(255, 255, 255, 0.09);
+  --obsidian-text: #f8fafc;
+  --obsidian-muted: #94a3b8;
+  --obsidian-hover: #ffffff;
+  --obsidian-btn: #262a33;
+  --obsidian-btn-hover: #323742;
+  --obsidian-dropdown-bg: #121620;
+}
+* {
+  box-sizing: border-box;
+} /* ==================== FLOATING RAIL WRAPPER ==================== */
+.navWrapper {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  padding: 14px 20px;
+  pointer-events: none; /* Allows click-through outside the floating rail */
+  display: flex;
+  justify-content: center;
+} /* The Floating Capsule Header */
+.nav {
+  pointer-events: auto;
+  width: min(1240px, 100%);
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 24px;
+  background: var(--obsidian-bg);
+  border: 1px solid var(--obsidian-border);
+  border-radius: 18px;
+  box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  font-family: "Inter", sans-serif;
+  color: var(--obsidian-text);
+  transition: all 0.25s ease;
+} /* Role-Themed Accents */
+.studentNav {
+  --nav-accent: #38bdf8;
+  --nav-badge-bg: rgba(56, 189, 248, 0.1);
+  --nav-badge-border: rgba(56, 189, 248, 0.25);
+}
+.teacherNav {
+  --nav-accent: #34d399;
+  --nav-badge-bg: rgba(52, 211, 153, 0.1);
+  --nav-badge-border: rgba(52, 211, 153, 0.25);
+}
+.guestNav {
+  --nav-accent: #0df2c2;
+  --nav-badge-bg: rgba(13, 242, 194, 0.1);
+  --nav-badge-border: rgba(13, 242, 194, 0.25);
+} /* ==================== BRAND LOGO ==================== */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+  color: #ffffff;
+  transition: opacity 0.2s ease;
+}
+.brand:hover {
+  opacity: 0.9;
+}
+.brandIcon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #0df2c2 0%, #6366f1 100%);
+  color: #080c14;
+  box-shadow: 0 0 16px rgba(13, 242, 194, 0.25);
+}
+.brandText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.brandText strong {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  line-height: 1;
+}
+.brandText span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8290a7;
+  line-height: 1;
+} /* ==================== CENTER NAVIGATION LINKS ==================== */
+.navCenter {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--obsidian-muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link:hover {
+  color: var(--obsidian-hover);
+}
+.activeLink {
+  color: #ffffff;
+  font-weight: 600;
+} /* ==================== RIGHT UTILITY ACTIONS ==================== */
+.navRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.guestActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.signInLink {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 12px;
+  color: var(--obsidian-muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.signInLink:hover {
+  color: #ffffff;
+} /* Sleek Pill-Shaped Get Started Button */
+.getStartedBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--obsidian-btn);
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.getStartedBtn:hover {
+  background: var(--obsidian-btn-hover);
+  border-color: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+  color: #ffffff;
+}
+.getStartedBtn:active {
+  transform: translateY(0) scale(0.98);
+} /* Role Indicator Badge */
+.roleBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--nav-badge-bg);
+  border: 1px solid var(--nav-badge-border);
+  font:
+    700 8.5px "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nav-accent);
+}
+.roleDot {
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 50%;
+  background: var(--nav-accent);
+} /* Logged-In User Controls */
+.dropdownWrap {
+  position: relative;
+}
+.iconButton {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--obsidian-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.iconButton:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+.notificationDot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f43f5e;
+  box-shadow: 0 0 6px #f43f5e;
+} /* User Button */
+.userButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 10px 0 4px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.userButton:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0df2c2 0%, #6366f1 100%);
+  color: #080c14;
+  font:
+    800 10px "JetBrains Mono",
+    monospace;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.userName {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #f1f5f9;
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.userChevron {
+  color: #64748b;
+  transition: transform 0.2s ease;
+}
+.chevronOpen {
+  transform: rotate(180deg);
+} /* ==================== DROPDOWNS ==================== */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 260px;
+  padding: 8px;
+  background: var(--obsidian-dropdown-bg);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6);
+  z-index: 1100;
+  animation: dropdownFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.dropdownHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #ffffff;
+}
+.dropdownMarkAll {
+  background: none;
+  border: none;
+  color: #38bdf8;
+  font:
+    700 10px "JetBrains Mono",
+    monospace;
+  cursor: pointer;
+  padding: 0;
+}
+.dropdownEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 22px 14px;
+  text-align: center;
+  color: #64748b;
+}
+.dropdownEmpty p {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+.dropdownEmpty span {
+  font-size: 11px;
+}
+.dropdownUser {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+  margin-bottom: 6px;
+}
+.dropdownUser strong {
+  font-size: 13px;
+  color: #ffffff;
+}
+.dropdownUser span {
+  font-size: 11px;
+  color: #8290a7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dropdownDivider {
+  height: 1px;
+  margin: 6px 0;
+  background: rgba(255, 255, 255, 0.08);
+}
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s;
+}
+.dropdownItem:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+}
+.dropdownLogout {
+  color: #fb7185;
+}
+.dropdownLogout:hover {
+  background: rgba(244, 63, 94, 0.12);
+  color: #fda4af;
+} /* ==================== MOBILE TOGGLE & DRAWER ==================== */
+.mobileToggle {
+  display: none;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  cursor: pointer;
+}
+.mobileBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 6, 12, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 1200;
+}
+.mobileMenu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(300px, 85vw);
+  background: #0d1117;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.6);
+  z-index: 1300;
+  display: flex;
+  flex-direction: column;
+}
+.mobileHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.mobileClose {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  cursor: pointer;
+}
+.mobileLinks {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  overflow-y: auto;
+}
+.mobileLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 9px;
+  color: var(--obsidian-muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.15s;
+}
+.mobileLink:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+}
+.mobileActiveLink {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  font-weight: 600;
+}
+.mobileDivider {
+  height: 1px;
+  margin: 8px 16px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.mobileLogout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 16px 20px;
+  height: 42px;
+  border-radius: 9px;
+  border: 1px solid rgba(251, 113, 133, 0.3);
+  background: rgba(251, 113, 133, 0.1);
+  color: #fb7185;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mobileGuestActions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+}
+.mobileSignIn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.mobileGetStarted {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--obsidian-btn);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+} /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+@media (max-width: 860px) {
+  .navCenter {
+    display: none;
+  }
+  .roleBadge {
+    display: none;
+  }
+  .mobileToggle {
+    display: flex;
+  }
+}
+@media (max-width: 600px) {
+  .navWrapper {
+    padding: 10px 12px;
+  }
+  .nav {
+    height: 54px;
+    padding: 0 16px;
+    border-radius: 14px;
+  }
+  .brandText span {
+    display: none;
+  }
+  .getStartedBtn {
+    height: 34px;
+    padding: 0 16px;
+    font-size: 12px;
+  }
+  .signInLink {
+    display: none;
+  }
+}

@@ -1,0 +1,447 @@
+/* =========================================================
+   AI PROCTOR — BIOMETRIC IDENTITY VERIFICATION MODAL
+   Hybrid Obsidian Cosmic Glass + Luminous Radar Reticle
+   Matches ExamInterface, Sentinel HUD & PremiumModal
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap");
+
+:root {
+  --font-main: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Fira Code", "JetBrains Mono", monospace;
+  --font-display: "Space Grotesk", sans-serif;
+
+  --mint: #0df2c2;
+  --mint-glow: rgba(13, 242, 194, 0.4);
+  --cyan: #38bdf8;
+  --danger: #ef4444;
+  --danger-glow: rgba(239, 68, 68, 0.4);
+}
+
+/* ==================== MODAL OVERLAY ==================== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(15, 23, 42, 0.78) 0%,
+    rgba(6, 9, 16, 0.92) 100%
+  );
+  backdrop-filter: blur(24px) saturate(1.3);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  animation: fadeIn 0.28s ease;
+  font-family: var(--font-main);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ==================== SCANNER BOX ==================== */
+.box {
+  position: relative;
+  width: min(92vw, 440px);
+  background: linear-gradient(165deg, #0d1322 0%, #080c16 100%);
+  border-radius: 26px;
+  padding: 24px 28px 30px;
+  text-align: center;
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+    0 32px 80px -16px rgba(0, 0, 0, 0.8),
+    0 0 60px -20px rgba(13, 242, 194, 0.25);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* ── Phase Variations ── */
+.box.ok {
+  border-color: rgba(13, 242, 194, 0.35);
+  box-shadow:
+    0 0 0 1px rgba(13, 242, 194, 0.2) inset,
+    0 32px 80px -16px rgba(0, 0, 0, 0.8),
+    0 0 70px -10px var(--mint-glow);
+}
+
+.box.fail {
+  border-color: rgba(239, 68, 68, 0.35);
+  box-shadow:
+    0 0 0 1px rgba(239, 68, 68, 0.2) inset,
+    0 32px 80px -16px rgba(0, 0, 0, 0.8),
+    0 0 70px -10px var(--danger-glow);
+}
+
+/* Top Glow Line */
+.box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--mint),
+    rgba(255, 255, 255, 0.7),
+    var(--mint),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.box.fail::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--danger),
+    rgba(255, 255, 255, 0.7),
+    var(--danger),
+    transparent
+  );
+}
+
+/* ==================== PROTOCOL BAR ==================== */
+.protocolBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.protocolLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #94a3b8;
+}
+
+.protocolLeft code {
+  color: #cbd5e1;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+}
+
+.liveRadarDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 10px var(--mint);
+  animation: pulseDot 1.4s infinite ease-in-out;
+}
+
+.box.fail .liveRadarDot {
+  background: var(--danger);
+  box-shadow: 0 0 10px var(--danger);
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.protocolBadge {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #94a3b8;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+}
+
+/* ==================== SCANNER STAGE & RETICLE ==================== */
+.scannerStage {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  margin: 0 auto 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  border: 1px dashed rgba(13, 242, 194, 0.35);
+  background: rgba(8, 12, 22, 0.85);
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.6);
+}
+
+.box.ok .scannerStage {
+  border-color: rgba(13, 242, 194, 0.7);
+  border-style: solid;
+}
+
+.box.fail .scannerStage {
+  border-color: rgba(239, 68, 68, 0.7);
+  border-style: solid;
+}
+
+/* Ambient Radial Aura behind reticle */
+.scannerAura {
+  position: absolute;
+  inset: -15px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(13, 242, 194, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+  filter: blur(12px);
+}
+
+.box.fail .scannerAura {
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.22) 0%, transparent 70%);
+}
+
+/* Rotating Radar Beam */
+.radarSweep {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 280deg,
+    rgba(13, 242, 194, 0.08) 320deg,
+    rgba(13, 242, 194, 0.45) 360deg
+  );
+  pointer-events: none;
+}
+
+.iconWrapper {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scanIcon {
+  color: var(--mint);
+  filter: drop-shadow(0 0 12px var(--mint-glow));
+}
+
+.okIcon {
+  color: var(--mint);
+  filter: drop-shadow(0 0 16px var(--mint-glow));
+  animation: popScale 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.failIcon {
+  color: var(--danger);
+  filter: drop-shadow(0 0 16px var(--danger-glow));
+  animation: shake 0.4s ease-in-out;
+}
+
+@keyframes popScale {
+  0% { transform: scale(0.7); opacity: 0; }
+  70% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+/* Corner Reticle Markers */
+.cornerMarker {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: rgba(13, 242, 194, 0.7);
+  pointer-events: none;
+}
+
+.box.fail .cornerMarker {
+  border-color: rgba(239, 68, 68, 0.7);
+}
+
+.cornerTL {
+  top: -4px;
+  left: -4px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+
+.cornerTR {
+  top: -4px;
+  right: -4px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+
+.cornerBL {
+  bottom: -4px;
+  left: -4px;
+  border-bottom: 2px solid;
+  border-left: 2px solid;
+}
+
+.cornerBR {
+  bottom: -4px;
+  right: -4px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+
+/* ==================== TYPOGRAPHY ==================== */
+.title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  margin: 0 0 8px;
+}
+
+.sub {
+  font-size: 13.5px;
+  color: #94a3b8;
+  line-height: 1.55;
+  margin: 0 0 22px;
+  max-width: 360px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ==================== SCAN TELEMETRY ==================== */
+.scanTelemetry {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-top: 6px;
+}
+
+.countdownRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+}
+
+.scanLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--mint);
+  letter-spacing: 0.05em;
+}
+
+.countdownDigit {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  animation: pulseDigit 1s infinite;
+}
+
+@keyframes pulseDigit {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); color: var(--mint); }
+}
+
+/* Precision Progress Bar */
+.bar {
+  background: rgba(255, 255, 255, 0.08);
+  height: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, var(--mint));
+  box-shadow: 0 0 10px var(--mint-glow);
+}
+
+.metaTelemetry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0.04em;
+}
+
+/* ==================== RESULT BADGES ==================== */
+.okBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: rgba(13, 242, 194, 0.1);
+  border: 1px solid rgba(13, 242, 194, 0.35);
+  color: var(--mint);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 24px rgba(13, 242, 194, 0.15);
+}
+
+.failBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #f87171;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.15);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 480px) {
+  .box {
+    padding: 20px 18px 24px;
+    border-radius: 20px;
+  }
+
+  .scannerStage {
+    width: 106px;
+    height: 106px;
+  }
+
+  .title {
+    font-size: 19px;
+  }
+
+  .sub {
+    font-size: 12.5px;
+    margin-bottom: 18px;
+  }
+}

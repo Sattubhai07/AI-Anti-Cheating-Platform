@@ -1,0 +1,443 @@
+/* ========================================================= AI PROCTOR — MOBILE SIDE-CAMERA COMPONENT (PERIPHERAL ANGLE) Hybrid Obsidian Cosmic Glass + Cyber Optical HUD Viewport Matches ExamInterface, Sentinel HUD & BiometricVerify ========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap");
+:root {
+  --font-main: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Fira Code", "JetBrains Mono", monospace;
+  --font-display: "Space Grotesk", sans-serif;
+  --mint: #0df2c2;
+  --mint-soft: rgba(13, 242, 194, 0.12);
+  --mint-border: rgba(13, 242, 194, 0.28);
+  --mint-glow: rgba(13, 242, 194, 0.35);
+  --cyan: #38bdf8;
+  --amber: #f59e0b;
+  --danger: #ef4444;
+  --bg-page: #060911;
+  --bg-shell: rgba(13, 19, 34, 0.85);
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+} /* ==================== PAGE CONTAINER ==================== */
+.page {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(14px, 3.5vw, 28px);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-main);
+  overflow-x: hidden;
+} /* Subtle Ambient Gradient Aura */
+.ambientBackdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 15% 15%,
+      rgba(99, 102, 241, 0.18) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 85% 85%,
+      rgba(13, 242, 194, 0.12) 0%,
+      transparent 45%
+    ),
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    40px 40px,
+    40px 40px;
+  z-index: 0;
+} /* ==================== SHELL CONTAINER ==================== */
+.shell {
+  position: relative;
+  z-index: 1;
+  width: min(520px, 100%);
+  background: var(--bg-shell);
+  border: 1px solid var(--border-glass);
+  border-radius: 26px;
+  padding: clamp(20px, 4.5vw, 32px);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 30px 80px rgba(0, 0, 0, 0.7),
+    0 0 50px -15px rgba(13, 242, 194, 0.15);
+  backdrop-filter: blur(24px) saturate(1.3);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  display: flex;
+  flex-direction: column;
+} /* Top Glow Edge Line */
+.shell::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--mint),
+    rgba(255, 255, 255, 0.8),
+    var(--mint),
+    transparent
+  );
+  pointer-events: none;
+} /* ==================== TOP BAR ==================== */
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.brandGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brandMark {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #0df2c2, #38bdf8);
+  color: #060911;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 20px rgba(13, 242, 194, 0.3);
+}
+.brandText {
+  display: flex;
+  flex-direction: column;
+}
+.brandText strong {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+.brandText span {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--mint);
+  letter-spacing: 0.1em;
+}
+.headerBadges {
+  display: flex;
+  align-items: center;
+}
+.nodePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(13, 242, 194, 0.08);
+  border: 1px solid var(--mint-border);
+  color: var(--mint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+} /* ==================== INTRO TYPOGRAPHY ==================== */
+.intro {
+  margin-bottom: 20px;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+  color: var(--mint);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.pulseDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 8px var(--mint);
+  animation: pulse 1.6s infinite ease-in-out;
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+}
+.intro h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 4.4vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+.intro p {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.55;
+} /* ==================== VIDEO VIEWPORT FRAME ==================== */
+.videoFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #020408;
+  border: 1px solid rgba(13, 242, 194, 0.4);
+  box-shadow:
+    0 0 0 1px rgba(13, 242, 194, 0.1) inset,
+    0 16px 40px rgba(0, 0, 0, 0.6);
+  margin-bottom: 18px;
+}
+.video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+} /* Semi-transparent grid overlay for camera */
+.scannerGridOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(13, 242, 194, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 242, 194, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+} /* Top Watermarks on Video Feed */
+.videoWatermarkTop {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  z-index: 2;
+  font-family: var(--font-mono);
+}
+.watermarkBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: rgba(8, 12, 22, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #e2e8f0;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(6px);
+}
+.fpsBadge {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #94a3b8;
+  background: rgba(8, 12, 22, 0.6);
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+} /* Frame Counter Pill */
+.framesPill {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgba(13, 242, 194, 0.14);
+  border: 1px solid rgba(13, 242, 194, 0.35);
+  color: var(--mint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(8px);
+  z-index: 2;
+} /* Corner Reticle Brackets */
+.reticle {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--mint);
+  pointer-events: none;
+  z-index: 2;
+}
+.reticleTL {
+  top: 6px;
+  left: 6px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+.reticleTR {
+  top: 6px;
+  right: 6px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+.reticleBL {
+  bottom: 6px;
+  left: 6px;
+  border-bottom: 2px solid;
+  border-left: 2px solid;
+}
+.reticleBR {
+  bottom: 6px;
+  right: 6px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+} /* ==================== STATUS INDICATOR ==================== */
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  transition: all 0.3s ease;
+  border: 1px solid var(--border-glass);
+  background: rgba(255, 255, 255, 0.04);
+}
+.status.idle {
+  background: rgba(56, 189, 248, 0.08);
+  border-color: rgba(56, 189, 248, 0.25);
+  color: #7dd3fc;
+}
+.status.active {
+  background: rgba(13, 242, 194, 0.1);
+  border-color: rgba(13, 242, 194, 0.35);
+  color: var(--mint);
+  box-shadow: 0 4px 18px rgba(13, 242, 194, 0.12);
+}
+.status.warning {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #fbbf24;
+}
+.status.error {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #f87171;
+}
+.statusIcon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.statusText {
+  flex: 1;
+  line-height: 1.4;
+}
+.aiBadge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: rgba(13, 242, 194, 0.18);
+  border: 1px solid rgba(13, 242, 194, 0.35);
+  color: var(--mint);
+  letter-spacing: 0.06em;
+} /* ==================== PLACEMENT CHECKLIST CARD ==================== */
+.checklistCard {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.checkItem {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+.checkIcon {
+  color: var(--mint);
+  flex-shrink: 0;
+} /* ==================== WARNING BOTTOM NOTE ==================== */
+.warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.warningIcon {
+  color: var(--amber);
+  flex-shrink: 0;
+  margin-top: 1px;
+} /* ==================== RESPONSIVE ==================== */
+@media (max-width: 480px) {
+  .page {
+    padding: 12px;
+  }
+  .shell {
+    padding: 20px 16px 22px;
+    border-radius: 20px;
+  }
+  .brandMark {
+    width: 34px;
+    height: 34px;
+  }
+  .brandText strong {
+    font-size: 14px;
+  }
+  .intro h1 {
+    font-size: 1.45rem;
+  }
+  .intro p {
+    font-size: 12px;
+  }
+  .videoFrame {
+    aspect-ratio: 1 / 1;
+    max-height: 48vh;
+  }
+  .status {
+    font-size: 11.5px;
+    padding: 8px 12px;
+  }
+  .checkItem {
+    font-size: 11px;
+  }
+}

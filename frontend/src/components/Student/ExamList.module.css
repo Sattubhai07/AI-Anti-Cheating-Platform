@@ -1,0 +1,900 @@
+/* =========================================================
+   AI PROCTOR — CLEAN HYBRID EXAM CATALOG (EXACT MATCH)
+   Removed: urgency dropdown & secondary filter icon offsets
+   Full-width 100% launch buttons, 2x2 telemetry, obsidian hero
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap");
+
+:root {
+  --font-main: "Outfit", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Fira Code", "JetBrains Mono", monospace;
+  --font-display: "Space Grotesk", sans-serif;
+
+  --mint: #0df2c2;
+  --mint-soft: rgba(13, 242, 194, 0.12);
+  --mint-border: rgba(13, 242, 194, 0.28);
+
+  --dark-header: #080c12;
+  --dark-cockpit: #090e17;
+  --page-bg: #eaeff5;
+  --card-bg: #ffffff;
+
+  --border-light: #e2e8f0;
+  --border-subtle: #edf2f7;
+  --text-dark: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-light: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.page {
+  min-height: 100vh;
+  background-color: var(--page-bg);
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+  font-family: var(--font-main);
+  color: var(--text-dark);
+}
+
+/* =========================================================
+   1. PERSISTENT TOP APP BAR
+   ========================================================= */
+.topNav {
+  background: var(--dark-header);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  height: 60px;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.topNavLeft {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.brandPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mint);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.targetMeta {
+  color: #94a3b8;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.targetMeta strong {
+  color: #cbd5e1;
+}
+
+.topNavRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.statusIndicatorBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #94a3b8;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.statusIndicatorActive {
+  background: rgba(13, 242, 194, 0.08);
+  border-color: rgba(13, 242, 194, 0.25);
+  color: var(--mint);
+}
+
+.topNavIconBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #94a3b8;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.topNavIconBtn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+/* =========================================================
+   2. MAIN CONTENT WRAPPER
+   ========================================================= */
+.container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 28px 24px 60px;
+}
+
+/* =========================================================
+   3. HERO ASSESSMENT COCKPIT (DARK OBSIDIAN)
+   ========================================================= */
+.heroCockpit {
+  background: var(--dark-cockpit);
+  border-radius: 20px;
+  padding: 24px 32px 28px;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 20px 50px rgba(9, 14, 23, 0.25);
+  margin-bottom: 24px;
+}
+
+.heroTopRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.nodeIndicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.liveGreenDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 10px var(--mint);
+}
+
+.heroTopBadges {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.badgePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #94a3b8;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.badgeActive {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mint);
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.heroMainRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 36px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.heroLeft {
+  max-width: 740px;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(13, 242, 194, 0.08);
+  border: 1px solid rgba(13, 242, 194, 0.25);
+  color: var(--mint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+}
+
+.heroTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.4vw, 2.9rem);
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.heroSubtitle {
+  font-size: 14.5px;
+  color: #94a3b8;
+  line-height: 1.6;
+  max-width: 660px;
+}
+
+.metricsRow {
+  display: flex;
+  gap: 14px;
+}
+
+.metricCard {
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  padding: 16px 20px;
+  min-width: 130px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.metricLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0.08em;
+}
+
+.metricCard strong {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.metricCard strong small {
+  font-size: 14px;
+  color: #64748b;
+}
+
+.mintHighlight {
+  color: var(--mint) !important;
+}
+
+.metricSub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* =========================================================
+   4. CONTROL & SEARCH BAR (WITHOUT URGENCY DROPDOWN)
+   ========================================================= */
+.controlDock {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.filterTabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.filterTabBtn {
+  border: none;
+  background: transparent;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-family: var(--font-main);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.02em;
+}
+
+.filterTabBtn:hover {
+  color: var(--text-dark);
+}
+
+.filterTabActive {
+  background: var(--dark-cockpit) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(9, 14, 23, 0.18);
+}
+
+.searchAndUrgency {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  max-width: 460px;
+  margin-left: auto;
+  border:1px solid;
+  border-radius: 12px;
+}
+
+.searchWrap {
+  position: relative;
+  width: 100%;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  height: 44px;
+  padding: 0 60px 0 40px;
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-dark);
+  outline: none;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.2s ease;
+}
+
+.searchInput:focus {
+  border-color: var(--dark-cockpit);
+}
+
+.clearSearchBtn {
+  position: absolute;
+  right: 36px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-light);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.shortcutHint {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-light);
+  background: #f1f5f9;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* =========================================================
+   5. CARDS GRID (3-COLUMN LAYOUT)
+   ========================================================= */
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  position: relative;
+  background: var(--card-bg);
+  border-radius: 20px;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  gap: 12px;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.11);
+}
+
+.cardTopAccent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+
+/* Header */
+.cardHeader {
+  padding: 24px 24px 16px;
+}
+
+.badgeRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.categoryTag {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 6px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 4px 8px;
+  border-radius: 999px;
+}
+
+.statusDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
+.codeSem {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--text-light);
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.cardTitle {
+  border:3px solid #080c12;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-dark);
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  margin-bottom: 18px;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  padding:10px;
+}
+
+/* Instructor Row */
+.instructorRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 4px;
+}
+
+.instructorAvatarFallback {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid var(--border-light);
+  display: grid;
+  place-items: center;
+  color: #4f46e5;
+  font-weight: 800;
+  font-size: 14px;
+  font-family: var(--font-display);
+}
+
+.instructorInfo strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.instructorInfo span {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Card Body */
+.cardBody {
+  padding: 0 24px;
+  flex: 1;
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.metaCell {
+  background: #f8fafc;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cellIcon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.cellContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.cellLabel {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 800;
+  color: var(--text-light);
+  letter-spacing: 0.05em;
+}
+
+.cellVal {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.sensorPill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f0fdf4;
+  border: 1px solid #dcfce7;
+  color: #15803d;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Card Footer - Clean 100% Full-Width Launch Button */
+.cardFooter {
+  padding: 20px 24px 24px;
+  margin-top: auto;
+  display: flex;
+}
+
+.launchBtn {
+  width: 100%;
+  height: 48px;
+  border: none;
+  border-radius: 10px;
+  background: var(--dark-cockpit);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(9, 14, 23, 0.15);
+}
+
+.launchBtn:hover {
+  background: #1e293b;
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   6. BIOMETRIC HARDWARE CHECK CARD
+   ========================================================= */
+.hardwareCheckCard {
+  background: var(--dark-cockpit);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 24px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hwTopRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.hwTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.hwOkBadge {
+  background: rgba(13, 242, 194, 0.12);
+  border: 1px solid rgba(13, 242, 194, 0.3);
+  color: var(--mint);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.hwTitle {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.hwDesc {
+  font-size: 12.5px;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.hwSpecsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.hwSpecItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.hwSpecLabel {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #cbd5e1;
+}
+
+.hwCheckIcon {
+  color: var(--mint);
+}
+
+.hwSpecValue {
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+.runDiagBtn {
+  width: 100%;
+  height: 46px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--mint);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.runDiagBtn:hover {
+  background: rgba(13, 242, 194, 0.12);
+  border-color: rgba(13, 242, 194, 0.3);
+}
+
+/* =========================================================
+   7. FOOTER BAR
+   ========================================================= */
+.footerBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 50px;
+  padding: 18px 24px;
+  background: var(--dark-cockpit);
+  border-radius: 12px;
+  color: #94a3b8;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footerLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footerDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+
+.footerEnclave {
+  color: #e2e8f0;
+}
+
+.footerRight {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.footerRight a {
+  color: #94a3b8;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footerRight a:hover {
+  color: #ffffff;
+}
+
+.zkLockIcon {
+  color: var(--mint);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.emptyBox {
+  text-align: center;
+  padding: 60px 20px;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid var(--border-light);
+  color: #64748b;
+  grid-column: 1 / -1;
+}
+
+.loadingScreen {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  color: #64748b;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+  color: var(--dark-cockpit);
+}
+
+/* =========================================================
+   8. RESPONSIVE BREAKPOINTS
+   ========================================================= */
+@media (max-width: 1200px) {
+  .cardsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .topNav {
+    padding: 0 16px;
+  }
+  .targetMeta {
+    display: none;
+  }
+  .container {
+    padding: 16px 14px 40px;
+  }
+  .heroCockpit {
+    padding: 20px 16px;
+  }
+  .heroTopBadges {
+    display: none;
+  }
+  .heroMainRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .metricsRow {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .cardsGrid {
+    grid-template-columns: 1fr;
+  }
+  .controlDock {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .searchAndUrgency {
+    max-width: 100%;
+    margin-left: 0;
+  }
+}
